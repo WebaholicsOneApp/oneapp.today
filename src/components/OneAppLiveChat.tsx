@@ -11,9 +11,10 @@ function validWidgetUrl(value: string | undefined) {
   return ALLOWED_WIDGET_URLS.has(candidate) ? candidate : null;
 }
 
-function validStorefrontKey(value: string | undefined) {
+// Only the chat key: a store API key in the page would open checkout and orders.
+function validChatKey(value: string | undefined) {
   const candidate = value?.trim();
-  return candidate && /^sf_[a-f0-9]{64}$/.test(candidate) ? candidate : null;
+  return candidate && /^sf_chat_\d+_[a-f0-9]{48}$/.test(candidate) ? candidate : null;
 }
 
 /**
@@ -21,7 +22,7 @@ function validStorefrontKey(value: string | undefined) {
  * public widget key is configured. Preview and Production use separate keys.
  */
 export function OneAppLiveChat() {
-  const apiKey = validStorefrontKey(process.env.NEXT_PUBLIC_ONEAPP_CHAT_API_KEY);
+  const apiKey = validChatKey(process.env.NEXT_PUBLIC_ONEAPP_CHAT_API_KEY);
   const widgetUrl = validWidgetUrl(process.env.NEXT_PUBLIC_ONEAPP_CHAT_WIDGET_URL);
 
   if (!apiKey || !widgetUrl) return null;
